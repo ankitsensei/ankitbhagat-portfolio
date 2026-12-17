@@ -352,16 +352,30 @@ const filteredProjects = useMemo(() => {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setPreviewImage(null)}
-              className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md cursor-pointer"
+              className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-md cursor-zoom-out"
             >
-              <motion.img
-                src={previewImage}
-                alt="Preview"
-                initial={{ scale: 0.85 }}
-                animate={{ scale: 1 }}
-                exit={{ scale: 0.85 }}
-                className="max-h-[85vh] max-w-[90vw] rounded-xl border border-white/20 object-contain shadow-2xl"
-              />
+              <motion.div
+                initial={{ scale: 0.85, opacity: 0 }}
+                animate={{ scale: 1, opacity: 1 }}
+                exit={{ scale: 0.85, opacity: 0 }}
+                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative max-h-[85vh] max-w-[90vw] rounded-2xl border border-white/25 bg-white/5 p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_25px_80px_-15px_rgba(0,0,0,0.8)] backdrop-blur-sm cursor-default"
+              >
+                <img
+                  src={previewImage}
+                  alt="Preview"
+                  className="block max-h-[80vh] max-w-[85vw] rounded-xl border border-white/10 object-contain"
+                />
+                <button
+                  type="button"
+                  onClick={() => setPreviewImage(null)}
+                  aria-label="Close preview"
+                  className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-zinc-900/90 text-white shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-zinc-800 cursor-pointer"
+                >
+                  <FiX className="text-sm" />
+                </button>
+              </motion.div>
             </motion.div>
           )}
         </AnimatePresence>
