@@ -245,7 +245,7 @@ const filteredProjects = useMemo(() => {
                         <img
                           src={project.image}
                           alt={project.heading}
-                          className="h-full w-full object-cover object-top opacity-70 grayscale transition-all duration-300 group-hover:opacity-100 group-hover:grayscale-0 group-hover:scale-105"
+                          className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                         />
                         {project.liveLink && (
                           <a
