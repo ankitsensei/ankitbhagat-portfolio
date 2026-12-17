@@ -29,6 +29,17 @@
     --badge-subtle-bg: #F4F4F5;
     --badge-subtle-text: #52525B;
     --badge-subtle-border: #E4E4E7;
+
+    /* Project category tag colors */
+    --tag-fullstack-bg: #EFF6FF;
+    --tag-fullstack-text: #1D4ED8;
+    --tag-fullstack-border: #BFDBFE;
+    --tag-frontend-bg: #ECFDF5;
+    --tag-frontend-text: #047857;
+    --tag-frontend-border: #A7F3D0;
+    --tag-extensions-bg: #FFFBEB;
+    --tag-extensions-text: #B45309;
+    --tag-extensions-border: #FDE68A;
   }
 
   html.dark, body.dark {
@@ -54,6 +65,17 @@
     --badge-subtle-bg: #1C1D1F;
     --badge-subtle-text: #8B8D91;
     --badge-subtle-border: #2D2E2F;
+
+    /* Project category tag colors */
+    --tag-fullstack-bg: rgba(59, 130, 246, 0.12);
+    --tag-fullstack-text: #93C5FD;
+    --tag-fullstack-border: rgba(59, 130, 246, 0.3);
+    --tag-frontend-bg: rgba(16, 185, 129, 0.12);
+    --tag-frontend-text: #6EE7B7;
+    --tag-frontend-border: rgba(16, 185, 129, 0.3);
+    --tag-extensions-bg: rgba(245, 158, 11, 0.12);
+    --tag-extensions-text: #FCD34D;
+    --tag-extensions-border: rgba(245, 158, 11, 0.3);
   }
 
   html {

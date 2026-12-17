@@ -1,10 +1,19 @@
 import React, { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
-import { ProjectData } from "../assets/ProjectsData";
+import { ProjectData, type Category } from "../assets/ProjectsData";
 import { FaGithub } from "react-icons/fa";
 import { FiExternalLink } from "react-icons/fi";
 import { Skeleton } from "./Skeleton";
+
+const categoryTagStyles: Record<Category, string> = {
+  "Full-Stack":
+    "bg-[var(--tag-fullstack-bg)] text-[var(--tag-fullstack-text)] border-[var(--tag-fullstack-border)]",
+  Frontend:
+    "bg-[var(--tag-frontend-bg)] text-[var(--tag-frontend-text)] border-[var(--tag-frontend-border)]",
+  Extensions:
+    "bg-[var(--tag-extensions-bg)] text-[var(--tag-extensions-text)] border-[var(--tag-extensions-border)]",
+};
 
 const ProjectCardSkeleton: React.FC = () => (
   <div className="flex flex-col rounded-lg border border-dashed border-[var(--border-dashed)] bg-[var(--card-bg)] p-2.5 shadow-sm">
@@ -123,7 +132,9 @@ export const FeaturedProjects: React.FC = () => {
                       <FaGithub className="text-xs" />
                     </a>
                   )}
-                  <span className="jetbrains-mono text-[10px] rounded px-1.5 py-0.5 bg-[var(--badge-subtle-bg)] text-[var(--badge-subtle-text)] border border-[var(--badge-subtle-border)]">
+                  <span
+                    className={`jetbrains-mono text-[10px] rounded px-1.5 py-0.5 border ${categoryTagStyles[project.category]}`}
+                  >
                     {project.category}
                   </span>
                 </div>
