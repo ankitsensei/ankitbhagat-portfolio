@@ -1,5 +1,4 @@
 import React, { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "motion/react";
 import { ProjectData, type Category, type Project } from "../assets/ProjectsData";
 import DockNavbar from "../components/DockNavbar";
 import Footer from "../components/Footer";
@@ -129,15 +128,7 @@ const filteredProjects = useMemo(() => {
                   }`}
                 >
                   {isActive && (
-                    <motion.div
-                      layoutId="activeProjectCategory"
-                      className="absolute inset-0 bg-[var(--text-primary)] rounded-md shadow-sm"
-                      transition={{
-                        type: "spring",
-                        stiffness: 500,
-                        damping: 35,
-                      }}
-                    />
+                    <div className="absolute inset-0 bg-[var(--text-primary)] rounded-md shadow-sm" />
                   )}
                   <span className="relative z-10">{cat}</span>
                   <span
@@ -284,11 +275,7 @@ const filteredProjects = useMemo(() => {
 
         {/* Empty State */}
         {Object.values(filteredProjects).every((projects) => projects.length === 0) && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            className="py-12 flex flex-col items-center justify-center text-center border border-dashed border-[var(--border-dashed)] rounded-xl bg-[var(--card-bg)] p-6 my-2"
-          >
+          <div className="animate-fade-in py-12 flex flex-col items-center justify-center text-center border border-dashed border-[var(--border-dashed)] rounded-xl bg-[var(--card-bg)] p-6 my-2">
             <p className="text-sm text-[var(--text-muted)]">
               No projects found
             </p>
@@ -301,47 +288,36 @@ const filteredProjects = useMemo(() => {
             >
               Reset filters
             </button>
-          </motion.div>
+          </div>
         )}
 
         {/* Modal Image Zoom */}
-        <AnimatePresence>
-          {previewProject && (
-            <motion.div
-              key="preview"
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              onClick={() => setPreviewProject(null)}
-              className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-md cursor-zoom-out"
-            >
-              <motion.div
-                initial={{ scale: 0.85, opacity: 0 }}
-                animate={{ scale: 1, opacity: 1 }}
-                exit={{ scale: 0.85, opacity: 0 }}
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                className="relative max-h-[85vh] max-w-[90vw] rounded-2xl border border-white/25 bg-white/5 p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_25px_80px_-15px_rgba(0,0,0,0.8)] backdrop-blur-sm"
+        {previewProject && (
+          <div
+            key="preview"
+            onClick={() => setPreviewProject(null)}
+            className="animate-fade-in fixed inset-0 z-[1000] flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-md cursor-zoom-out"
+          >
+            <div className="animate-pop-in relative max-h-[85vh] max-w-[90vw] rounded-2xl border border-white/25 bg-white/5 p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_25px_80px_-15px_rgba(0,0,0,0.8)] backdrop-blur-sm">
+              <img
+                src={previewProject.fullImage}
+                alt={previewProject.heading}
+                width={previewProject.fullWidth}
+                height={previewProject.fullHeight}
+                decoding="async"
+                className="block max-h-[80vh] max-w-[85vw] rounded-xl border border-white/10 object-contain"
+              />
+              <button
+                type="button"
+                onClick={() => setPreviewProject(null)}
+                aria-label="Close preview"
+                className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-zinc-900/90 text-white shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-zinc-800 cursor-pointer"
               >
-                <img
-                  src={previewProject.fullImage}
-                  alt={previewProject.heading}
-                  width={previewProject.fullWidth}
-                  height={previewProject.fullHeight}
-                  decoding="async"
-                  className="block max-h-[80vh] max-w-[85vw] rounded-xl border border-white/10 object-contain"
-                />
-                <button
-                  type="button"
-                  onClick={() => setPreviewProject(null)}
-                  aria-label="Close preview"
-                  className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-zinc-900/90 text-white shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-zinc-800 cursor-pointer"
-                >
-                  <FiX className="text-sm" />
-                </button>
-              </motion.div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+                <FiX className="text-sm" />
+              </button>
+            </div>
+          </div>
+        )}
 
         <Footer />
       </main>

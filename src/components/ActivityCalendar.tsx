@@ -1,6 +1,11 @@
-import React, { useState, useEffect, useRef, useMemo } from "react";
-import { GitHubCalendar } from "react-github-calendar";
+import React, { useState, useEffect, useRef, useMemo, Suspense, lazy } from "react";
 import { useTheme } from "../context/ThemeContext";
+
+const GitHubCalendar = lazy(() =>
+  import("react-github-calendar").then((module) => ({
+    default: module.GitHubCalendar,
+  })),
+);
 
 // Mirror the values passed to <GitHubCalendar> so the skeleton can reserve the
 // exact same space as the rendered contribution graph.
@@ -185,17 +190,19 @@ export const ActivityCalendar: React.FC = () => {
         }`}
       >
         <div className="w-full overflow-x-auto sm:overflow-visible pb-1 pt-1 flex justify-start sm:justify-center scrollbar-none">
-          <GitHubCalendar
-            username="ankitsensei"
-            blockSize={BLOCK_SIZE}
-            blockMargin={BLOCK_MARGIN}
-            fontSize={FONT_SIZE}
-            colorScheme={theme === "light" ? "light" : "dark"}
-            theme={{
-              dark: ["#1C1D1F", "#3F3F46", "#71717A", "#D4D4D8", "#FFFFFF"],
-              light: ["#EBEDF0", "#9A9A9A", "#555555", "#333333", "#111111"],
-            }}
-          />
+          <Suspense fallback={null}>
+            <GitHubCalendar
+              username="ankitsensei"
+              blockSize={BLOCK_SIZE}
+              blockMargin={BLOCK_MARGIN}
+              fontSize={FONT_SIZE}
+              colorScheme={theme === "light" ? "light" : "dark"}
+              theme={{
+                dark: ["#1C1D1F", "#3F3F46", "#71717A", "#D4D4D8", "#FFFFFF"],
+                light: ["#EBEDF0", "#9A9A9A", "#555555", "#333333", "#111111"],
+              }}
+            />
+          </Suspense>
         </div>
       </div>
     </div>

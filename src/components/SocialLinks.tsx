@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "motion/react";
 import { FaXTwitter, FaGithub, FaLinkedinIn, FaDiscord } from "react-icons/fa6";
 import { HiOutlineDocumentText } from "react-icons/hi2";
 import { FiMail, FiArrowUpRight } from "react-icons/fi";
@@ -61,17 +60,13 @@ export const SocialLinks: React.FC = () => {
         {/* 2 media links per line on mobile, 3 on larger screens */}
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 sm:gap-2.5">
           {socials.map((s, idx) => (
-            <motion.a
+            <a
               key={idx}
               target="_blank"
               rel="noopener noreferrer"
               href={s.href}
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ delay: idx * 0.06, duration: 0.35, ease: "easeOut" }}
-              whileHover={{ y: -2 }}
-              className="group relative flex items-center justify-between rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)] px-2.5 py-2 sm:px-3 sm:py-2.5 transition-all duration-200 hover:border-[var(--text-muted)] hover:scale-[1.01] shadow-sm"
+              style={{ animationDelay: `${idx * 60}ms` }}
+              className="animate-fade-up group relative flex items-center justify-between rounded-lg border border-[var(--border-color)] bg-[var(--card-bg)] hover:bg-[var(--card-hover)] px-2.5 py-2 sm:px-3 sm:py-2.5 transition-all duration-200 hover:border-[var(--text-muted)] hover:scale-[1.01] hover:-translate-y-0.5 shadow-sm"
             >
               <div className="flex items-center gap-2 sm:gap-2.5 min-w-0 overflow-hidden">
                 <div className="h-6 w-6 sm:h-7 sm:w-7 shrink-0 rounded-md border border-[var(--border-color)] bg-[var(--badge-subtle-bg)] flex items-center justify-center text-[var(--text-primary)] group-hover:border-[var(--text-muted)] transition-colors">
@@ -88,7 +83,7 @@ export const SocialLinks: React.FC = () => {
               </div>
 
               <FiArrowUpRight className="text-[10px] sm:text-xs shrink-0 text-[var(--text-subtle)] group-hover:text-[var(--text-primary)] transition-colors ml-0.5" />
-            </motion.a>
+            </a>
           ))}
         </div>
       </div>

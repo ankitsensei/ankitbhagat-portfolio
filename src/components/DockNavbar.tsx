@@ -1,6 +1,5 @@
 import React from "react";
 import { Link, useLocation } from "react-router";
-import { motion } from "motion/react";
 import { useTheme } from "../context/ThemeContext";
 import { FiSun, FiMoon } from "react-icons/fi";
 
@@ -201,11 +200,7 @@ export const DockNavbar: React.FC = () => {
                 </span>
               </div>
               {isActive && (
-                <motion.div
-                  layoutId="dock-indicator"
-                  className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[var(--text-primary)]"
-                  transition={{ type: "spring", stiffness: 400, damping: 30 }}
-                />
+                <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 rounded-full bg-[var(--text-primary)]" />
               )}
             </Link>
           );
