@@ -5,7 +5,6 @@ import DockNavbar from "../components/DockNavbar";
 import Footer from "../components/Footer";
 import { FaGithub } from "react-icons/fa";
 import { FiExternalLink, FiSearch, FiX } from "react-icons/fi";
-import { Skeleton } from "../components/Skeleton";
 
 const categories: ("All" | Category)[] = [
   "All",
@@ -23,56 +22,8 @@ const categoryTagStyles: Record<Category, string> = {
     "bg-[var(--tag-extensions-bg)] text-[var(--tag-extensions-text)] border-[var(--tag-extensions-border)]",
 };
 
-const ProjectCardSkeleton: React.FC = () => (
-  <div className="flex flex-col rounded-lg border border-dashed border-[var(--border-dashed)] bg-[var(--card-bg)] p-2.5 shadow-sm">
-    <Skeleton className="h-44 min-h-44 rounded-md" />
-    <div className="mt-3 flex flex-col gap-1.5 flex-1 justify-between">
-      <div>
-        <div className="flex items-center justify-between gap-2">
-          <Skeleton className="h-4 w-28" />
-          <Skeleton className="h-4 w-16" />
-        </div>
-        <Skeleton className="h-3 w-full mt-1" />
-        <Skeleton className="h-3 w-3/4 mt-0.5" />
-      </div>
-      <div className="flex flex-wrap gap-1 mt-3 pt-2 border-t border-[var(--border-color)]">
-        <Skeleton className="h-4 w-12 rounded" />
-        <Skeleton className="h-4 w-14 rounded" />
-        <Skeleton className="h-4 w-10 rounded" />
-      </div>
-    </div>
-  </div>
-);
-
-const ProjectsSkeleton: React.FC = () => (
-  <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] antialiased">
-    <main className="page">
-      <div className="page-col mb-5">
-        <Skeleton className="h-8 w-32" />
-      </div>
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
-        <div className="flex gap-1 p-1 rounded-lg bg-[var(--pill-bg)] border border-[var(--border-color)] w-fit">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <Skeleton key={i} className="h-8 w-16 rounded-md" />
-          ))}
-        </div>
-        <Skeleton className="h-8 w-60 rounded-lg" />
-      </div>
-      <div className="w-full grid grid-cols-1 sm:grid-cols-2 gap-3">
-        {Array.from({ length: 6 }).map((_, i) => (
-          <ProjectCardSkeleton key={i} />
-        ))}
-      </div>
-      <Footer />
-    </main>
-    <DockNavbar />
-    <div className="bottom-progressive-blur" />
-  </div>
-);
-
 export const Projects: React.FC = () => {
-  const [mounted, setMounted] = useState(false);
-  const [previewImage, setPreviewImage] = useState<string | null>(null);
+  const [previewProject, setPreviewProject] = useState<Project | null>(null);
   const [activeCategory, setActiveCategory] = useState<"All" | Category>("All");
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -127,20 +78,22 @@ const filteredProjects = useMemo(() => {
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setPreviewImage(null);
+        setPreviewProject(null);
       }
     };
     window.addEventListener("keydown", handleKeyDown);
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const orderedProjects = useMemo(
+    () =>
+      Object.entries(filteredProjects).sort(
+        ([a], [b]) => parseInt(b) - parseInt(a),
+      ),
+    [filteredProjects],
+  );
 
-  if (!mounted) {
-    return <ProjectsSkeleton />;
-  }
+  let cardIndex = 0;
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-page)] text-[var(--text-primary)] antialiased">
@@ -225,15 +178,17 @@ const filteredProjects = useMemo(() => {
 
         {/* Projects Grid */}
         <div className="w-full">
-          {Object.entries(filteredProjects)
-            .sort(([a], [b]) => parseInt(b) - parseInt(a))
-            .map(([year, projects]) => (
-              <div key={year} className="mb-8">
-                <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-3 jetbrains-mono">
-                  {year}
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {projects.map((project) => (
+          {orderedProjects.map(([year, projects]) => (
+            <div key={year} className="mb-8">
+              <h2 className="text-2xl font-bold text-[var(--text-primary)] mb-3 jetbrains-mono">
+                {year}
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {projects.map((project) => {
+                  const index = cardIndex++;
+                  const isEager = index < 2;
+
+                  return (
                     <div
                       key={project.heading}
                       className="group relative flex flex-col rounded-lg border border-dashed border-[var(--border-dashed)] hover:border-[var(--text-muted)] bg-[var(--card-bg)] p-2.5 transition-colors duration-200 shadow-sm"
@@ -248,12 +203,17 @@ const filteredProjects = useMemo(() => {
 
                       {/* Project Image Preview */}
                       <div
-                        onClick={() => setPreviewImage(project.image)}
+                        onClick={() => setPreviewProject(project)}
                         className="z-10 h-44 min-h-44 overflow-hidden rounded-md border border-[var(--border-color)] bg-[var(--pill-bg)] relative cursor-zoom-in"
                       >
                         <img
                           src={project.image}
                           alt={project.heading}
+                          width={project.width}
+                          height={project.height}
+                          loading={isEager ? "eager" : "lazy"}
+                          decoding="async"
+                          fetchPriority={index === 0 ? "high" : "auto"}
                           className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
                         />
                         {project.liveLink && (
@@ -315,10 +275,11 @@ const filteredProjects = useMemo(() => {
                         </div>
                       </div>
                     </div>
-                  ))}
-                </div>
+                  );
+                })}
               </div>
-            ))}
+            </div>
+          ))}
         </div>
 
         {/* Empty State */}
@@ -345,13 +306,13 @@ const filteredProjects = useMemo(() => {
 
         {/* Modal Image Zoom */}
         <AnimatePresence>
-          {previewImage && (
+          {previewProject && (
             <motion.div
               key="preview"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              onClick={() => setPreviewImage(null)}
+              onClick={() => setPreviewProject(null)}
               className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/85 p-4 sm:p-8 backdrop-blur-md cursor-zoom-out"
             >
               <motion.div
@@ -363,13 +324,16 @@ const filteredProjects = useMemo(() => {
                 className="relative max-h-[85vh] max-w-[90vw] rounded-2xl border border-white/25 bg-white/5 p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_25px_80px_-15px_rgba(0,0,0,0.8)] backdrop-blur-sm cursor-default"
               >
                 <img
-                  src={previewImage}
-                  alt="Preview"
+                  src={previewProject.fullImage}
+                  alt={previewProject.heading}
+                  width={previewProject.fullWidth}
+                  height={previewProject.fullHeight}
+                  decoding="async"
                   className="block max-h-[80vh] max-w-[85vw] rounded-xl border border-white/10 object-contain"
                 />
                 <button
                   type="button"
-                  onClick={() => setPreviewImage(null)}
+                  onClick={() => setPreviewProject(null)}
                   aria-label="Close preview"
                   className="absolute -right-3 -top-3 flex h-8 w-8 items-center justify-center rounded-full border border-white/25 bg-zinc-900/90 text-white shadow-lg backdrop-blur-md transition-all duration-200 hover:scale-105 hover:border-white/40 hover:bg-zinc-800 cursor-pointer"
                 >

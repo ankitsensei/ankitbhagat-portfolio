@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { motion } from "motion/react";
 import { Link } from "react-router";
 import { ProjectData, type Category } from "../assets/ProjectsData";
 import { FaGithub } from "react-icons/fa";
 import { FiExternalLink } from "react-icons/fi";
-import { Skeleton } from "./Skeleton";
 
 const categoryTagStyles: Record<Category, string> = {
   "Full-Stack":
@@ -15,50 +14,7 @@ const categoryTagStyles: Record<Category, string> = {
     "bg-[var(--tag-extensions-bg)] text-[var(--tag-extensions-text)] border-[var(--tag-extensions-border)]",
 };
 
-const ProjectCardSkeleton: React.FC = () => (
-  <div className="flex flex-col rounded-lg border border-dashed border-[var(--border-dashed)] bg-[var(--card-bg)] p-2.5 shadow-sm">
-    <Skeleton className="h-44 min-h-44 rounded-md" />
-    <div className="mt-3 flex flex-col gap-1.5">
-      <div className="flex items-center justify-between gap-2">
-        <Skeleton className="h-4 w-28" />
-        <Skeleton className="h-4 w-16" />
-      </div>
-      <Skeleton className="h-3 w-full" />
-      <Skeleton className="h-3 w-3/4" />
-      <div className="flex flex-wrap gap-1 mt-1 pt-1">
-        <Skeleton className="h-4 w-12 rounded" />
-        <Skeleton className="h-4 w-14 rounded" />
-        <Skeleton className="h-4 w-10 rounded" />
-      </div>
-    </div>
-  </div>
-);
-
-const FeaturedProjectsSkeleton: React.FC = () => (
-  <div className="box flex flex-col gap-3">
-    <div className="flex items-center justify-between">
-      <Skeleton className="h-4 w-24" />
-      <Skeleton className="h-3 w-20" />
-    </div>
-    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-      {Array.from({ length: 4 }).map((_, i) => (
-        <ProjectCardSkeleton key={i} />
-      ))}
-    </div>
-  </div>
-);
-
 export const FeaturedProjects: React.FC = () => {
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  if (!mounted) {
-    return <FeaturedProjectsSkeleton />;
-  }
-
   const featured = ProjectData.slice(0, 4);
 
   return (
@@ -99,6 +55,10 @@ export const FeaturedProjects: React.FC = () => {
               <img
                 src={project.image}
                 alt={project.heading}
+                width={project.width}
+                height={project.height}
+                loading={idx < 2 ? "eager" : "lazy"}
+                decoding="async"
                 className="h-full w-full object-cover object-top transition-transform duration-300 group-hover:scale-105"
               />
               {project.liveLink && (

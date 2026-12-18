@@ -1,5 +1,5 @@
 import React from "react";
-import DP from "../assets/profile2.jpg";
+import DP from "../assets/profile2.webp";
 import { HiOutlineDocumentText } from "react-icons/hi2";
 import { FiMail } from "react-icons/fi";
 
@@ -63,6 +63,10 @@ export const Hero: React.FC = () => {
             <img
               src={DP}
               alt="Ankit Bhagat"
+              width={256}
+              height={256}
+              fetchPriority="high"
+              decoding="async"
               className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
             />
           </div>
