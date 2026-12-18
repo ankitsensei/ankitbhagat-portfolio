@@ -320,8 +320,7 @@ const filteredProjects = useMemo(() => {
                 animate={{ scale: 1, opacity: 1 }}
                 exit={{ scale: 0.85, opacity: 0 }}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
-                onClick={(e) => e.stopPropagation()}
-                className="relative max-h-[85vh] max-w-[90vw] rounded-2xl border border-white/25 bg-white/5 p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_25px_80px_-15px_rgba(0,0,0,0.8)] backdrop-blur-sm cursor-default"
+                className="relative max-h-[85vh] max-w-[90vw] rounded-2xl border border-white/25 bg-white/5 p-2 shadow-[0_0_0_1px_rgba(255,255,255,0.08),0_25px_80px_-15px_rgba(0,0,0,0.8)] backdrop-blur-sm"
               >
                 <img
                   src={previewProject.fullImage}
