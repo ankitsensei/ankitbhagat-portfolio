@@ -187,8 +187,8 @@ export const ActivityCalendar: React.FC = () => {
       {!calendarLoaded && <CalendarSkeleton />}
       <div
         ref={calendarRef}
-        className={`relative w-full overflow-hidden ${
-          calendarLoaded ? "block" : "invisible absolute"
+        className={`w-full overflow-hidden ${
+          calendarLoaded ? "relative block" : "invisible absolute"
         }`}
       >
         <div className="w-full overflow-x-auto sm:overflow-visible pb-1 pt-1 flex justify-start sm:justify-center scrollbar-none">
