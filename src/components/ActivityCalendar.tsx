@@ -21,7 +21,6 @@ const GRID_HEIGHT = (BLOCK_SIZE + BLOCK_MARGIN) * DAYS - BLOCK_MARGIN;
 const LABEL_HEIGHT = FONT_SIZE + 8;
 // The calendar inherits a 1.5 line-height from the page.
 const FOOTER_HEIGHT = Math.round(FONT_SIZE * 1.5);
-const SKELETON_OPACITIES = [0.08, 0.15, 0.25, 0.35, 0.5];
 
 const getMonthMarkers = (): number[] => {
   const markers: number[] = [];
@@ -59,49 +58,53 @@ const CalendarSkeleton: React.FC = () => {
   const monthMarkers = useMemo(getMonthMarkers, []);
 
   return (
-    <div className="relative w-full overflow-hidden">
+    <div className="animate-pulse relative w-full overflow-hidden" aria-hidden="true">
       <div className="w-full overflow-x-auto sm:overflow-visible pb-1 pt-1 flex justify-start sm:justify-center scrollbar-none">
         <div className="flex flex-col gap-2" style={{ width: GRID_WIDTH }}>
           {/* Month labels + contribution grid */}
           <div className="pt-px">
             <div className="relative" style={{ height: LABEL_HEIGHT }}>
-              {monthMarkers.map((weekIndex, index) => (
+              {monthMarkers.map((weekIndex) => (
                 <div
                   key={weekIndex}
-                  className="absolute top-0 h-[7px] w-5 rounded-sm animate-pulse"
+                  className="absolute top-0 h-[7px] w-5 rounded-sm"
                   style={{
                     left: weekIndex * (BLOCK_SIZE + BLOCK_MARGIN),
                     backgroundColor: "var(--border-color)",
                     opacity: 0.35,
-                    animationDelay: `${index * 40}ms`,
                   }}
                 />
               ))}
             </div>
 
-            <div className="flex gap-[2px]" style={{ height: GRID_HEIGHT }}>
-              {Array.from({ length: WEEKS }).map((_, weekIdx) => (
-                <div key={weekIdx} className="flex flex-col gap-[2px]">
-                  {Array.from({ length: DAYS }).map((_, dayIdx) => {
-                    const opacity =
-                      SKELETON_OPACITIES[
-                        (weekIdx + dayIdx) % SKELETON_OPACITIES.length
-                      ];
-                    return (
-                      <div
-                        key={dayIdx}
-                        className="w-[9px] h-[9px] rounded-sm animate-pulse"
-                        style={{
-                          backgroundColor: "var(--border-color)",
-                          opacity,
-                          animationDelay: `${(weekIdx * DAYS + dayIdx) * 15}ms`,
-                        }}
-                      />
-                    );
-                  })}
-                </div>
-              ))}
-            </div>
+            <svg
+              width={GRID_WIDTH}
+              height={GRID_HEIGHT}
+              viewBox={`0 0 ${GRID_WIDTH} ${GRID_HEIGHT}`}
+              style={{ display: "block", opacity: 0.25 }}
+              aria-hidden="true"
+            >
+              <defs>
+                <pattern
+                  id="calendar-skeleton-cells"
+                  width={BLOCK_SIZE + BLOCK_MARGIN}
+                  height={BLOCK_SIZE + BLOCK_MARGIN}
+                  patternUnits="userSpaceOnUse"
+                >
+                  <rect
+                    width={BLOCK_SIZE}
+                    height={BLOCK_SIZE}
+                    rx={2}
+                    style={{ fill: "var(--border-color)" }}
+                  />
+                </pattern>
+              </defs>
+              <rect
+                width={GRID_WIDTH}
+                height={GRID_HEIGHT}
+                fill="url(#calendar-skeleton-cells)"
+              />
+            </svg>
           </div>
 
           {/* Total count + color legend */}
@@ -110,7 +113,7 @@ const CalendarSkeleton: React.FC = () => {
             style={{ height: FOOTER_HEIGHT }}
           >
             <div
-              className="h-[9px] w-40 rounded-sm animate-pulse"
+              className="h-[9px] w-40 rounded-sm"
               style={{
                 backgroundColor: "var(--border-color)",
                 opacity: 0.25,
@@ -118,7 +121,7 @@ const CalendarSkeleton: React.FC = () => {
             />
             <div className="flex items-center gap-[3px]">
               <div
-                className="h-[7px] w-5 rounded-sm animate-pulse"
+                className="h-[7px] w-5 rounded-sm"
                 style={{
                   backgroundColor: "var(--border-color)",
                   opacity: 0.25,
@@ -127,16 +130,15 @@ const CalendarSkeleton: React.FC = () => {
               {Array.from({ length: 5 }).map((_, index) => (
                 <div
                   key={index}
-                  className="w-[9px] h-[9px] rounded-sm animate-pulse"
+                  className="w-[9px] h-[9px] rounded-sm"
                   style={{
                     backgroundColor: "var(--border-color)",
                     opacity: 0.15 + index * 0.08,
-                    animationDelay: `${index * 60}ms`,
                   }}
                 />
               ))}
               <div
-                className="h-[7px] w-6 rounded-sm animate-pulse"
+                className="h-[7px] w-6 rounded-sm"
                 style={{
                   backgroundColor: "var(--border-color)",
                   opacity: 0.25,

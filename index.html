@@ -58,12 +58,25 @@
     <link rel="preload" href="/fonts/doto-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
   <body
-    class="bg-[#0A0B0C] text-[#F3F4F6] antialiased selection:bg-white/20 selection:text-white"
+    class="bg-[var(--bg-page)] text-[var(--text-primary)] antialiased selection:bg-white/20 selection:text-white"
   >
     <div id="root"></div>
     <script>
-      document.documentElement.classList.add("dark");
-      document.documentElement.setAttribute("data-theme", "dark");
+      (function () {
+        try {
+          var saved = localStorage.getItem("portfolio_theme");
+          var theme = saved === "light" ? "light" : "dark";
+          var root = document.documentElement;
+          root.classList.remove("light", "dark");
+          root.classList.add(theme);
+          root.setAttribute("data-theme", theme);
+          document.body.classList.remove("light", "dark");
+          document.body.classList.add(theme);
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
     </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
