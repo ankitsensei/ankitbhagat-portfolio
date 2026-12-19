@@ -234,6 +234,7 @@ export const ActivityCalendar: React.FC = () => {
                       fontWeight={700}
                       fontFamily="'JetBrains Mono', ui-monospace, monospace"
                       fill={textColor}
+                      opacity={0.8}
                       aria-hidden="true"
                       style={{ pointerEvents: "none", userSelect: "none" }}
                     >
