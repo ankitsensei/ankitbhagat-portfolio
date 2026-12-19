@@ -9,7 +9,7 @@ const GitHubCalendar = lazy(() =>
 
 // Mirror the values passed to <GitHubCalendar> so the skeleton can reserve the
 // exact same space as the rendered contribution graph.
-const BLOCK_SIZE = 9;
+const BLOCK_SIZE = 10;
 const BLOCK_MARGIN = 2;
 const FONT_SIZE = 10;
 const DAYS = 7;
@@ -21,6 +21,12 @@ const GRID_HEIGHT = (BLOCK_SIZE + BLOCK_MARGIN) * DAYS - BLOCK_MARGIN;
 const LABEL_HEIGHT = FONT_SIZE + 8;
 // The calendar inherits a 1.5 line-height from the page.
 const FOOTER_HEIGHT = Math.round(FONT_SIZE * 1.5);
+
+// Text colors for contribution counts, chosen for contrast against each level's cell color.
+const COUNT_TEXT_COLORS: Record<"dark" | "light", string[]> = {
+  dark: ["", "#FFFFFF", "#FFFFFF", "#111111", "#111111"],
+  light: ["", "#111111", "#FFFFFF", "#FFFFFF", "#FFFFFF"],
+};
 
 const getMonthMarkers = (): number[] => {
   const markers: number[] = [];
@@ -162,13 +168,13 @@ export const ActivityCalendar: React.FC = () => {
     if (!container || calendarLoaded) return;
 
     const observer = new MutationObserver(() => {
-      // The library renders 12x12 loading blocks, then 9x9 data blocks.
-      // Check if any rect has width/height of 9 (our blockSize).
+      // While loading, the library renders default 12px blocks; once data
+      // arrives it renders blocks sized to BLOCK_SIZE.
       const rects = container.querySelectorAll("svg rect");
       if (rects.length === 0) return;
 
       const hasDataBlocks = Array.from(rects).some(
-        (rect) => rect.getAttribute("width") === "9"
+        (rect) => rect.getAttribute("width") === String(BLOCK_SIZE)
       );
 
       if (hasDataBlocks) {
@@ -202,6 +208,39 @@ export const ActivityCalendar: React.FC = () => {
               theme={{
                 dark: ["#1C1D1F", "#3F3F46", "#71717A", "#D4D4D8", "#FFFFFF"],
                 light: ["#EBEDF0", "#9A9A9A", "#555555", "#333333", "#111111"],
+              }}
+              renderBlock={(block, activity) => {
+                // Leave empty days blank instead of showing "0".
+                if (activity.count === 0) return block;
+
+                const { x, y, width, height } = block.props;
+                const cellX = Number(x ?? 0);
+                const cellY = Number(y ?? 0);
+                const cellWidth = Number(width ?? BLOCK_SIZE);
+                const cellHeight = Number(height ?? BLOCK_SIZE);
+                const textColor =
+                  COUNT_TEXT_COLORS[theme][activity.level] ??
+                  (theme === "dark" ? "#FFFFFF" : "#111111");
+
+                return (
+                  <g>
+                    {block}
+                    <text
+                      x={cellX + cellWidth / 2}
+                      y={cellY + cellHeight / 2}
+                      textAnchor="middle"
+                      dominantBaseline="central"
+                      fontSize={6}
+                      fontWeight={700}
+                      fontFamily="'JetBrains Mono', ui-monospace, monospace"
+                      fill={textColor}
+                      aria-hidden="true"
+                      style={{ pointerEvents: "none", userSelect: "none" }}
+                    >
+                      {activity.count}
+                    </text>
+                  </g>
+                );
               }}
             />
           </Suspense>
